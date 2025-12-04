@@ -1,0 +1,347 @@
+/* src/App.css */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap');
+
+:root {
+  --bg-dark: #0b1121;
+  --sidebar-bg: #1e293b;
+  --card-bg: rgba(30, 41, 59, 0.7);
+  --primary: #6366f1;
+  --accent: #ec4899;
+  --text: #f1f5f9;
+}
+
+body {
+  margin: 0;
+  font-family: 'Outfit', sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text);
+  overflow: hidden; /* Pour gérer le scroll dans main-content */
+}
+
+.App {
+  display: flex;
+  height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 250px;
+  background: var(--sidebar-bg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid rgba(255,255,255,0.05);
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 40px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.sidebar nav button {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  padding: 15px;
+  margin-bottom: 10px;
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 12px;
+  transition: 0.3s;
+}
+
+.sidebar nav button:hover, .sidebar nav button.active {
+  background: var(--primary);
+  color: white;
+  box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+}
+
+/* Main Content */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  background-image: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.1) 0%, transparent 50%);
+}
+
+.top-header {
+  padding: 20px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.top-header h1 { margin: 0; font-size: 1.5rem; }
+.top-header p { margin: 5px 0 0; color: #64748b; font-size: 0.9rem; }
+
+.content-area {
+  flex: 1;
+  padding: 30px 40px;
+  overflow-y: auto;
+}
+
+/* Dashboard Grid */
+.dashboard-analytics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.stats-card { grid-column: span 2; display: flex; justify-content: space-around; align-items: center; }
+.stat-row { display: flex; gap: 50px; width: 100%; justify-content: space-around; }
+.stat-val { display: block; font-size: 2.5rem; font-weight: bold; color: var(--accent); }
+.stat-label { color: #94a3b8; }
+
+/* Leaderboard Table */
+.leaderboard-table { width: 100%; border-collapse: collapse; }
+.leaderboard-table th { text-align: left; color: #64748b; padding: 15px; }
+.leaderboard-table td { padding: 15px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+.rank-1 td { color: #ffd700; font-weight: bold; background: rgba(255, 215, 0, 0.05); }
+.level-badge { background: #1e293b; padding: 5px 10px; border-radius: 20px; font-size: 0.8rem; border: 1px solid #334155; }
+
+/* Modal & Profile */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.8);
+  backdrop-filter: blur(5px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s;
+}
+
+.modal-content {
+  background: #1e293b;
+  width: 500px;
+  max-width: 90%;
+  border-radius: 24px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.profile-printable { padding: 30px; background: #0f172a; }
+.profile-header { display: flex; gap: 20px; align-items: center; margin-bottom: 20px; }
+.profile-avatar { font-size: 4rem; background: rgba(255,255,255,0.05); border-radius: 50%; width: 100px; height: 100px; display: flex; align-items: center; justify-content: center; }
+.xp-bar-container { width: 100%; height: 8px; background: #334155; border-radius: 4px; margin-top: 10px; position: relative; }
+.xp-bar { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); border-radius: 4px; }
+.xp-text { font-size: 0.75rem; position: absolute; top: -18px; right: 0; color: var(--accent); }
+
+.modal-actions {
+  padding: 20px;
+  background: #1e293b;
+  display: flex;
+  gap: 15px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+.btn-secondary { background: transparent; border: 1px solid var(--primary); color: var(--primary); padding: 10px 20px; border-radius: 8px; cursor: pointer; display: flex; gap: 8px; align-items: center; }
+.btn-secondary:hover { background: rgba(99, 102, 241, 0.1); }
+.close-btn { position: absolute; top: 15px; right: 15px; background: transparent; border: none; color: white; cursor: pointer; }
+
+/* General Cards (From previous steps) */
+.card { background: var(--card-bg); border-radius: 16px; padding: 25px; border: 1px solid rgba(255,255,255,0.05); }
+
+/* Animations */
+@keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+.fade-in { animation: fadeIn 0.5s ease-out; }
+/* أضف هذا في نهاية App.css */
+
+/* --- Light Mode Variables --- */
+body.light-mode {
+  --bg-dark: #f1f5f9;
+  --sidebar-bg: #ffffff;
+  --card-bg: rgba(255, 255, 255, 0.8);
+  --text: #0f172a;
+  --glass-border: rgba(0,0,0,0.1);
+}
+body.light-mode .logo {
+  background: linear-gradient(90deg, #4f46e5, #db2777);
+  -webkit-background-clip: text;
+}
+body.light-mode .star-skill { color: white; } /* Keep stars white text */
+
+/* --- Matching System --- */
+.matches-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.match-card {
+  background: var(--card-bg);
+  border: 1px solid var(--accent);
+  border-radius: 16px;
+  padding: 20px;
+  width: 200px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  animation: slideUp 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.match-percent {
+  position: absolute;
+  top: 0; left: 0; width: 100%;
+  background: var(--accent);
+  color: white;
+  font-size: 0.8rem;
+  padding: 5px;
+  font-weight: bold;
+}
+
+.match-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  margin-top: 20px;
+  border: 3px solid white;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.common-skills {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+}
+.pill.small { font-size: 0.7rem; padding: 2px 6px; }
+
+/* --- Presentation Mode --- */
+.presentation .sidebar { display: none; }
+.presentation .top-header { display: none; }
+.presentation .main-content { padding: 0; }
+.presentation .content-area { padding: 40px; }
+.exit-present-btn {
+  position: fixed;
+  top: 20px; right: 20px;
+  z-index: 2000;
+  background: rgba(255,255,255,0.1);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 50px; height: 50px;
+  cursor: pointer;
+}
+.exit-present-btn:hover { background: var(--accent); }
+
+/* --- Settings --- */
+.setting-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+/* --- Constellation SVG --- */
+.constellation-lines {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+@keyframes slideUp { to { opacity: 1; transform: translateY(0); } }
+/* src/App.css - قسم النماذج */
+
+/* إصلاح اتجاه النموذج */
+.input-section {
+  text-align: left; /* جعل النص يبدأ من اليسار */
+  direction: ltr;   /* إجبار الاتجاه من اليسار لليمين */
+}
+
+/* تنسيق الحاويات داخل النموذج */
+.form-group {
+  margin-bottom: 20px;
+  position: relative;
+}
+
+/* تنسيق العناوين (Label) */
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #cbd5e1;
+  font-size: 0.95rem;
+}
+
+/* تنسيق حقول الإدخال */
+input, textarea, select {
+  width: 100%;
+  box-sizing: border-box; /* مهم جداً لكي لا يخرج الحقل عن الإطار */
+  padding: 12px 15px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(15, 23, 42, 0.6);
+  color: white;
+  font-family: 'Inter', sans-serif; /* أو الخط المستخدم */
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  display: block; /* لضمان أخذ السطر كامل */
+}
+
+/* تأثير التركيز (Focus) */
+input:focus, textarea:focus {
+  outline: none;
+  border-color: #6366f1; /* لون Primary */
+  background: rgba(15, 23, 42, 0.9);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
+}
+
+/* تنسيق زر الذكاء الاصطناعي */
+.ai-btn {
+  background: rgba(236, 72, 153, 0.15);
+  border: 1px solid #ec4899;
+  color: #ec4899;
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ai-btn:hover {
+  background: #ec4899;
+  color: white;
+}
+
+/* تنسيق زر الإرسال */
+button.btn-primary {
+  margin-top: 10px;
+  width: 100%;
+  padding: 14px;
+  font-size: 1.1rem;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #6366f1 0%, #ec4899 100%);
+  border: none;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+button.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.4);
+}
